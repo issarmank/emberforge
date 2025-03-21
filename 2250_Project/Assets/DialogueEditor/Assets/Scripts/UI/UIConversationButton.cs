@@ -36,7 +36,7 @@ namespace DialogueEditor
         private float m_hoverT = 0.0f;
         private eHoverState m_hoverState;
         private bool Hovering { get { return (m_hoverState == eHoverState.animatingOn || m_hoverState == eHoverState.animatingOff); } }
-        private Vector3 BigSize { get { return Vector3.one * 1.2f; } }
+        private Vector3 BigSize { get { return Vector3.one * 1.05f; } }
 
 
         //--------------------------------------
@@ -163,8 +163,8 @@ namespace DialogueEditor
 
         public void SetAlpha(float a)
         {
-            Color c_image = OptionBackgroundImage.color;
-            Color c_text = TextMesh.color;
+            Color c_image = new Color32(0xC8, 0xBB, 0xA3, 0xFF);
+            Color c_text = Color.black;
             c_image.a = a;
             c_text.a = a;
             OptionBackgroundImage.color = c_image;
