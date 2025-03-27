@@ -23,11 +23,20 @@ public abstract class Enemy : MonoBehaviour, IEnemy
     protected Vector3 walkPoint;
     protected bool walkPointSet;
     public LayerMask groundMask;
+    
+    [Header("Rewards")]
+    public int xpReward = 10;
+    
+    public AudioClip hitSound;
+    private AudioSource audioSource;
+    
+    public GameObject gemPrefab;
 
     protected virtual void Awake()
     {
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
         agent = GetComponent<NavMeshAgent>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     protected virtual void Update()
@@ -115,12 +124,32 @@ public abstract class Enemy : MonoBehaviour, IEnemy
     {
         health -= amount;
 
+        if (audioSource != null && hitSound != null)
+        {
+            audioSource.PlayOneShot(hitSound);
+        }
+        
         if (health <= 0)
             Die();
     }
 
     public virtual void Die()
     {
+        // Give XP to player
+        if (player != null && player.TryGetComponent(out PlayerCharacter pc))
+        {
+            XPManager xpManager = FindObjectOfType<XPManager>();
+            if (xpManager != null)
+            {
+                xpManager.AddXP(xpReward);
+            }
+        }
+
+        if (gemPrefab != null)
+        {
+            Instantiate(gemPrefab, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        }
+        
         Destroy(gameObject);
     }
 

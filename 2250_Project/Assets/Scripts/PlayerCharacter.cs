@@ -27,6 +27,8 @@ public class PlayerCharacter : MonoBehaviour
 
     void Start()
     {
+        currentWeapon = GetComponentInChildren<IWeapon>();
+        
         // Get the CharacterController component on this GameObject
         controller = GetComponent<CharacterController>();
         if (uiManager != null)
@@ -57,6 +59,11 @@ void Update()
             {
                 moveDirection.y = jumpForce;
             }
+            
+            if (Input.GetMouseButtonDown(0)) // Left click
+            {
+                Attack();
+            }
         }
         
         // Apply gravity every frame (even if not grounded).
@@ -80,12 +87,11 @@ void Update()
     }
 
     // 2. Attack with the currently equipped weapon.
-    public void attack()
+    public void Attack()
     {
         if (currentWeapon != null)
         {
             currentWeapon.Attack();
-            // (Optional) Decrease stamina, trigger animations, etc.
         }
     }
 
