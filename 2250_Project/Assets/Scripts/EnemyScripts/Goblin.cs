@@ -10,7 +10,7 @@ public class Goblin : Enemy
         base.Awake();
 
         // Assign base values specific to this goblin
-        health = 30f;
+        health = 20f;
         damage = 5f;
         sightRange = 8f;
         attackRange = 1.5f;
@@ -55,6 +55,7 @@ public class Goblin : Enemy
     
     public override void Die()
     {
+        base.Die();
         if (animator != null)
         {
             animator.SetTrigger("Die");

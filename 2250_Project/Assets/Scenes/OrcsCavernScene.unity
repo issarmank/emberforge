@@ -767,7 +767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 10
-  attackSpeed: 1.2
+  attackRange: 2
 --- !u!1 &798243361
 GameObject:
   m_ObjectHideFlags: 0
@@ -1976,6 +1976,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Orc
       objectReference: {fileID: 0}
+    - target: {fileID: 411563662578364561, guid: 2bda435707929b849b17afdf75aaf6c0, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1991,7 +1995,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1945230515027058845, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.6
+      value: -9.13
       objectReference: {fileID: 0}
     - target: {fileID: 1945230515027058845, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1999,7 +2003,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1945230515027058845, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 18.3
+      value: 24.01
       objectReference: {fileID: 0}
     - target: {fileID: 1945230515027058845, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2032,6 +2036,10 @@ PrefabInstance:
     - target: {fileID: 5644691062428035386, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_Name
       value: Goblin
+      objectReference: {fileID: 0}
+    - target: {fileID: 5644691062428035386, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
