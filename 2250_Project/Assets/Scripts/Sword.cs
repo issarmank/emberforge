@@ -3,28 +3,22 @@ using UnityEngine;
 public class Sword : MonoBehaviour, IWeapon
 {
     public int damage = 10;
-    public float attackRange = 2f;
+    public float attackSpeed = 1.2f;
 
+    // This method is called to perform a basic attack
     public void Attack()
     {
-        Vector3 attackOrigin = transform.position + transform.forward * 1.2f;
-        Collider[] hits = Physics.OverlapSphere(attackOrigin, attackRange);
-
-        foreach (Collider hit in hits)
-        {
-            if (hit.CompareTag("Enemy"))
-            {
-                Enemy enemy = hit.GetComponent<Enemy>();
-                if (enemy != null)
-                {
-                    enemy.TakeDamage(damage);
-                }
-            }
-        }
+        // Insert your sword attack logic (animations, hit detection, etc.)
+        Debug.Log("Sword attack executed.");
     }
-    
-    public void SpecialAttack() { }
-    
+
+    // This method is for any special attack of the sword
+    public void SpecialAttack()
+    {
+        // Insert special attack logic
+        Debug.Log("Sword special attack executed.");
+    }
+
     // This method upgrades the sword’s damage based on the level passed
     public void Upgrade(int level)
     {

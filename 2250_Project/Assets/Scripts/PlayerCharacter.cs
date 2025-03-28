@@ -71,11 +71,6 @@ void Update()
             {
                 moveDirection.y = jumpForce;
             }
-            
-            if (Input.GetMouseButtonDown(0)) // Left click
-            {
-                Attack();
-            }
         }
         
         // Apply gravity every frame 

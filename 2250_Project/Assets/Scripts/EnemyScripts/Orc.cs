@@ -10,7 +10,7 @@ public class Orc : Enemy
         base.Awake();
 
         // Orc stats (strong, slow, deadly)
-        health = 50f;
+        health = 80f;
         damage = 20f;
         sightRange = 12f;
         attackRange = 2.5f;
@@ -56,7 +56,6 @@ public class Orc : Enemy
 
     public override void Die()
     {
-        base.Die();
         if (animator != null)
         {
             animator.SetTrigger("Die");
