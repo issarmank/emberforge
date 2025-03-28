@@ -2,34 +2,47 @@ using UnityEngine;
 
 public class PlayerCharacter : MonoBehaviour
 {
-    [Header("Player Stats")]
+    //stats
     public int health = 100;
     public int stamina = 50;
     public int gemCount = 0;
 
-    [Header("Movement Settings")]
+    //Movement settings
     public float moveSpeed = 5f;
     public float jumpForce = 8f;
     public float gravity = 20f;
     
+    //Dodging
     public float dodgeDistance = 20f;   
     public float dodgeDecay = 10f;
     
+    //Movement
     private Vector3 moveDirection = Vector3.zero;
     private Vector3 dodgeVelocity = Vector3.zero;
     private CharacterController controller;
     
-    [Header("Weapon")]
+    //Weapon
     public IWeapon currentWeapon;
 
-    [Header("References")]
+    //References
     public UIManager uiManager;
+    
+    //Armor
+    public string equippedArmorID = "default";  
+    public GameObject armorAura; 
+    private ParticleSystem auraParticles;
 
     void Start()
     {
-        currentWeapon = GetComponentInChildren<IWeapon>();
+        //Test the different armors with max gems, comment out after test
+        //gemCount = 50;
+        //Armor
+        string savedArmor = PlayerPrefs.GetString("EquippedArmor", "default");
+        EquipArmor(savedArmor);
+        //Armor Aura
+        if (armorAura != null)
+            auraParticles = armorAura.GetComponent<ParticleSystem>();
         
-        // Get the CharacterController component on this GameObject
         controller = GetComponent<CharacterController>();
         if (uiManager != null)
         {
@@ -41,63 +54,59 @@ public class PlayerCharacter : MonoBehaviour
  
 void Update()
     {
-        // Only calculate horizontal movement if grounded.
+        
         if (controller.isGrounded)
         {
-            // Get WASD input
+          
             float h = Input.GetAxis("Horizontal"); // A/D or Left/Right arrow keys
             float v = Input.GetAxis("Vertical");   // W/S or Up/Down arrow keys
-            
-            // Calculate the desired movement direction relative to the player's facing.
+             
             Vector3 forward = transform.forward;
             Vector3 right = transform.right;
             Vector3 desiredMove = (forward * v + right * h);
             moveDirection = desiredMove * moveSpeed;
             
-            // Jump: If Space is pressed and the player is grounded, set upward velocity.
+            // if spaces is pressed jump
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 moveDirection.y = jumpForce;
             }
         }
         
-        // Apply gravity every frame (even if not grounded).
+        // Apply gravity every frame 
         moveDirection.y -= gravity * Time.deltaTime;
         
-        // Move the character controller.
         controller.Move(moveDirection * Time.deltaTime);
         
-        // Dodge: Press C key to trigger dodge.
+        // press c to dodge
         if (Input.GetKeyDown(KeyCode.C))
         {
             dodge();
         }
         
-        // Combine normal movement with any dodge impulse.
         Vector3 finalMove = (moveDirection + dodgeVelocity) * Time.deltaTime;
         controller.Move(finalMove);
         
-        // Gradually decay the dodge impulse over time.
         dodgeVelocity = Vector3.Lerp(dodgeVelocity, Vector3.zero, dodgeDecay * Time.deltaTime);
     }
 
-    // 2. Attack with the currently equipped weapon.
-    public void Attack()
+    // attack class 
+    public void attack()
     {
         if (currentWeapon != null)
         {
             currentWeapon.Attack();
+            //possibly going to add stamina reduction when attacking
         }
     }
 
-    // 3. Dodge action (consumes stamina).
+    //dodge class
     public void dodge()
     {
         int dodgeCost = 10;
              if (stamina >= dodgeCost)
              {
                  stamina -= dodgeCost;
-                 // Instead of directly moving the controller, assign a dodge impulse.
                  dodgeVelocity = transform.right * dodgeDistance;
                  
                  if (uiManager != null)
@@ -107,27 +116,26 @@ void Update()
              }
     }
 
-    // 4. Take damage from an enemy or hazard.
+    // Take damage class
     public void takeDamage(int amount)
     {
         health -= amount;
         if (health < 0) health = 0;
 
-        // Update health UI
         if (uiManager != null)
         {
             uiManager.UpdateHealth(health);
         }
 
-        // Check for death, etc.
+        // check for character death
         if (health <= 0)
         {
             Debug.Log("Player is dead!");
-            // Add your death logic here
+            // add logic for when character dies later
         }
     }
 
-    // 5. Collect gems from defeating enemies or exploring.
+   //get collection class
     public void collectGem(int amount)
     {
         gemCount += amount;
@@ -137,10 +145,75 @@ void Update()
         }
     }
 
-    // 6. Equip a new weapon (implements IWeapon).
+    // class for equipping new weapons
     public void equipWeapon(IWeapon newWeapon)
     {
         currentWeapon = newWeapon;
         Debug.Log("Equipped new weapon: " + newWeapon);
+    }
+    
+    //Equip armor class
+    public void EquipArmor(string armorID)
+    {
+        equippedArmorID = armorID;
+        PlayerPrefs.SetString("EquippedArmor", armorID);
+        PlayerPrefs.Save();
+    
+        Debug.Log("Equipped armor: " + armorID);
+    
+        ApplyArmorStats(armorID);
+        UpdateArmorVisual(armorID);
+    }
+    
+    //Change health bar depending on armor equipped
+    private void ApplyArmorStats(string armorID)
+    {
+       switch (armorID)
+       {
+           case "armor1":
+               health = 125;
+               break;
+           case "armor2":
+               health = 150;
+               break;
+           case "armor3":
+               health = 200;
+               break;
+       }
+
+        if (uiManager != null)
+        {
+            uiManager.UpdateHealth(health); // Update health bar
+        }
+    }
+    
+    private void UpdateArmorVisual(string armorID)
+    {
+            if (auraParticles == null) return;
+        
+            armorAura.SetActive(true); 
+        
+            var main = auraParticles.main;
+        
+            //Change colour based on armor ID
+            switch (armorID)
+            {
+                case "armor1":
+                    main.startColor = Color.cyan;
+                    break;
+                case "armor2":
+                    main.startColor = Color.yellow;
+                    break;
+                case "armor3":
+                    main.startColor = Color.red;
+                    break;
+                default:
+                    main.startColor = Color.white;
+                    armorAura.SetActive(false); // Hide aura if no armor
+                    break;
+            }
+            
+            if (!auraParticles.isPlaying)
+                auraParticles.Play();
     }
 }
