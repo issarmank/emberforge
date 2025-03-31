@@ -69,17 +69,9 @@ public class PlayerCharacter : MonoBehaviour
             {
                 uiManager.UpdateGems(gemCount);
             }
+
+            Debug.Log("🌍 Entered CentralHub, loading totalGems: " + gemCount);
         }
-        else
-        {
-            gemCount = 0;
-            if (uiManager != null)
-            {
-                uiManager.UpdateGems(gemCount);
-            }
-        }
-        Debug.Log("🌍 Scene: " + SceneManager.GetActiveScene().name);
-        Debug.Log("🪙 Gems displayed in hub: " + gemCount);
         
         audioSource = GetComponent<AudioSource>();
         
@@ -213,12 +205,12 @@ void Update()
    public void collectGem(int amount)
    {
        gemCount += amount;
-       
+
        if (GameManager.Instance != null)
        {
            GameManager.Instance.AddGems(amount); // Save to global total
        }
-       
+
        if (uiManager != null)
        {
            uiManager.UpdateGems(gemCount);

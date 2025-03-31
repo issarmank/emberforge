@@ -11,9 +11,9 @@ public class LevelTimer : MonoBehaviour
     public int finalStarCount = 0;
 
     [Header("Star Thresholds (in seconds)")]
-    public float threeStarTime = 60f;
-    public float twoStarTime = 120f;
-    public float oneStarTime = 180f;
+    public float threeStarTime = 120f;
+    public float twoStarTime = 140f;
+    public float oneStarTime = 160f;
 
     void Update()
     {
