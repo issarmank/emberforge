@@ -5,9 +5,9 @@ public class Orc : Enemy
 {
     private Animator animator;
 
-    protected override void Awake()
+    protected override void Start()
     {
-        base.Awake();
+        base.Start();
 
         // Orc stats (strong, slow, deadly)
         health = 80f;

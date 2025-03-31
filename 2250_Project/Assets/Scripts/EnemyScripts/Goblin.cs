@@ -5,9 +5,9 @@ public class Goblin : Enemy
 {
     private Animator animator;
 
-    protected override void Awake()
+    protected override void Start()
     {
-        base.Awake();
+        base.Start();
 
         // Assign base values specific to this goblin
         health = 20f;

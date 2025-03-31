@@ -34,7 +34,7 @@ public abstract class Enemy : MonoBehaviour, IEnemy
     
     public GameObject gemPrefab;
 
-    protected virtual void Awake()
+    protected virtual void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
         agent = GetComponent<NavMeshAgent>();

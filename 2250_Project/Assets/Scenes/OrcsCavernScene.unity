@@ -371,7 +371,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 67954703}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1382182669}
+        m_TargetAssemblyTypeName: GameUIManager, Assembly-CSharp
+        m_MethodName: RestartLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &67954703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2183,7 +2195,7 @@ GameObject:
   - component: {fileID: 809564085}
   m_Layer: 0
   m_Name: Terrain
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -3288,6 +3300,7 @@ MonoBehaviour:
   deathText: {fileID: 1887143263}
   winText: {fileID: 715784208}
   starsEarnedText: {fileID: 1666526767}
+  winScreenPanel: {fileID: 1769602338}
   deathTextDuration: 2.5
 --- !u!4 &1382182670
 Transform:
@@ -3473,7 +3486,8 @@ PrefabInstance:
       value: 283
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8956525516331363054, guid: c553889bc30d615458330a608f43ec23, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c553889bc30d615458330a608f43ec23, type: 3}
@@ -3911,12 +3925,12 @@ GameObject:
   - component: {fileID: 1769602341}
   - component: {fileID: 1769602340}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: winScreenPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1769602339
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4985,7 +4999,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2067862908}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1382182669}
+        m_TargetAssemblyTypeName: GameUIManager, Assembly-CSharp
+        m_MethodName: ReturnToHub
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2067862908
 MonoBehaviour:
   m_ObjectHideFlags: 0

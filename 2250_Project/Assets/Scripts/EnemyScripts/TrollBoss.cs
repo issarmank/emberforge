@@ -5,9 +5,9 @@ public class TrollBoss : Enemy
 {
     private Animator animator;
 
-    protected override void Awake()
+    protected override void Start()
     {
-        base.Awake();
+        base.Start();
 
         // Boss stats
         health = 250f;

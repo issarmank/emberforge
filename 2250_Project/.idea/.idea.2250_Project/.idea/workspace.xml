@@ -6,9 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="090e2435-6587-45da-9588-883294386ceb" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/CentralHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/CentralHub.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene/NavMesh-Terrain.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene/NavMesh-Terrain.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Enemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Goblin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Goblin.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Orc.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Orc.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/TrollBoss.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/TrollBoss.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/LevelPortal.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/LevelPortal.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,6 +159,9 @@
       <workItem from="1743452272914" duration="84000" />
       <workItem from="1743452533652" duration="25000" />
       <workItem from="1743452765434" duration="67000" />
+      <workItem from="1743453777348" duration="143000" />
+      <workItem from="1743454623115" duration="138000" />
+      <workItem from="1743455170950" duration="49000" />
     </task>
     <servers />
   </component>
