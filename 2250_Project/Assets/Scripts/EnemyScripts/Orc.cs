@@ -5,9 +5,9 @@ public class Orc : Enemy
 {
     private Animator animator;
 
-    protected override void Awake()
+    protected override void Start()
     {
-        base.Awake();
+        base.Start();
 
         // Orc stats (strong, slow, deadly)
         health = 80f;
@@ -61,8 +61,8 @@ public class Orc : Enemy
             animator.SetTrigger("Die");
         }
 
-        // Wait for death animation before destroying
-        Destroy(gameObject, 2.5f);
+        base.Die();
+
     }
 }
 

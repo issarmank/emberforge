@@ -1,11 +1,21 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerCharacter : MonoBehaviour
 {
     //stats
     public int health = 100;
-    public int stamina = 50;
+    public int stamina = 100;
     public int gemCount = 0;
+    public int attackStaminaCost = 7;
+    public float staminaRegenRate = 10f; // stamina points per second
+    private float staminaAccumulator = 0f;
+    public Transform spawnPoint;
+    public float respawnDelay = 1f;  // Seconds to wait before respawning
+    private bool isDead = false;
+    public AudioClip hurtSound;
+    public AudioClip deathSound;
+    private AudioSource audioSource;
 
     //Movement settings
     public float moveSpeed = 5f;
@@ -50,6 +60,26 @@ public class PlayerCharacter : MonoBehaviour
             uiManager.UpdateStamina(stamina);
             uiManager.UpdateGems(gemCount);
         }
+        
+        if (SceneManager.GetActiveScene().name == "CentralHub")
+        {
+            gemCount = GameManager.Instance.totalGems;
+
+            if (uiManager != null)
+            {
+                uiManager.UpdateGems(gemCount);
+            }
+
+            Debug.Log("🌍 Entered CentralHub, loading totalGems: " + gemCount);
+        }
+        
+        audioSource = GetComponent<AudioSource>();
+        
+        IWeapon startingWeapon = GetComponentInChildren<IWeapon>();
+        if (startingWeapon != null)
+        {
+            equipWeapon(startingWeapon);
+        }
     }
  
 void Update()
@@ -73,6 +103,26 @@ void Update()
             }
         }
         
+        // Regen stamina over time
+        if (stamina < 100)
+        {
+            staminaAccumulator += staminaRegenRate * Time.deltaTime;
+
+            if (staminaAccumulator >= 1f)
+            {
+                int regenPoints = Mathf.FloorToInt(staminaAccumulator);
+                stamina += regenPoints;
+                stamina = Mathf.Min(stamina, 100);
+
+                staminaAccumulator -= regenPoints;
+
+                if (uiManager != null)
+                {
+                    uiManager.UpdateStamina(stamina);
+                }
+            }
+        }
+        
         // Apply gravity every frame 
         moveDirection.y -= gravity * Time.deltaTime;
         
@@ -84,6 +134,11 @@ void Update()
             dodge();
         }
         
+        if (Input.GetMouseButtonDown(0)) // Left click
+        {
+            attack();
+        }
+        
         Vector3 finalMove = (moveDirection + dodgeVelocity) * Time.deltaTime;
         controller.Move(finalMove);
         
@@ -93,10 +148,16 @@ void Update()
     // attack class 
     public void attack()
     {
-        if (currentWeapon != null)
+        
+        if (currentWeapon != null && stamina >= attackStaminaCost)
         {
             currentWeapon.Attack();
-            //possibly going to add stamina reduction when attacking
+            stamina -= attackStaminaCost;
+
+            if (uiManager != null)
+            {
+                uiManager.UpdateStamina(stamina);
+            }
         }
     }
 
@@ -122,6 +183,9 @@ void Update()
         health -= amount;
         if (health < 0) health = 0;
 
+        if (hurtSound != null && audioSource != null)
+            audioSource.PlayOneShot(hurtSound);
+        
         if (uiManager != null)
         {
             uiManager.UpdateHealth(health);
@@ -130,20 +194,28 @@ void Update()
         // check for character death
         if (health <= 0)
         {
-            Debug.Log("Player is dead!");
-            // add logic for when character dies later
+            if (deathSound != null && audioSource != null)
+                audioSource.PlayOneShot(deathSound);
+            
+            DieAndRespawn();
         }
     }
 
    //get collection class
-    public void collectGem(int amount)
-    {
-        gemCount += amount;
-        if (uiManager != null)
-        {
-            uiManager.UpdateGems(gemCount);
-        }
-    }
+   public void collectGem(int amount)
+   {
+       gemCount += amount;
+
+       if (GameManager.Instance != null)
+       {
+           GameManager.Instance.AddGems(amount); // Save to global total
+       }
+
+       if (uiManager != null)
+       {
+           uiManager.UpdateGems(gemCount);
+       }
+   }
 
     // class for equipping new weapons
     public void equipWeapon(IWeapon newWeapon)
@@ -215,5 +287,30 @@ void Update()
             
             if (!auraParticles.isPlaying)
                 auraParticles.Play();
+    }
+    
+    private void DieAndRespawn()
+    {
+        FindObjectOfType<GameUIManager>()?.ShowDeathText();
+        isDead = true;
+        controller.enabled = false;  // Prevents movement
+        
+        Invoke(nameof(Respawn), respawnDelay);
+    }
+
+    private void Respawn()
+    {
+        transform.position = spawnPoint.position;
+        health = 100;
+        stamina = 100;
+
+        if (uiManager != null)
+        {
+            uiManager.UpdateHealth(health);
+            uiManager.UpdateStamina(stamina);
+        }
+
+        controller.enabled = true;
+        isDead = false;
     }
 }

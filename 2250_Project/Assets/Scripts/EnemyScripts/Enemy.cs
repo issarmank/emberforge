@@ -8,6 +8,7 @@ public abstract class Enemy : MonoBehaviour, IEnemy
     public float damage = 10f;
     public float timeBetweenAttacks = 1.5f;
     protected bool alreadyAttacked;
+    protected bool isDead = false;
 
     [Header("AI Detection")]
     public float sightRange = 10f;
@@ -23,11 +24,22 @@ public abstract class Enemy : MonoBehaviour, IEnemy
     protected Vector3 walkPoint;
     protected bool walkPointSet;
     public LayerMask groundMask;
+    
+    [Header("Rewards")]
+    public int xpReward = 10;
+    
+    public AudioClip hitSound;
+    private AudioSource audioSource;
+    public AudioClip deathSound;
+    
+    public GameObject gemPrefab;
 
-    protected virtual void Awake()
+    protected virtual void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
         agent = GetComponent<NavMeshAgent>();
+        audioSource = GetComponent<AudioSource>();
+        LevelManager.Instance.RegisterEnemy();
     }
 
     protected virtual void Update()
@@ -113,15 +125,47 @@ public abstract class Enemy : MonoBehaviour, IEnemy
 
     public virtual void TakeDamage(int amount)
     {
+        if (isDead) return; // Prevent taking damage after dying
+        
         health -= amount;
 
-        if (health <= 0)
+        if (audioSource != null && hitSound != null)
+        {
+            audioSource.PlayOneShot(hitSound);
+        }
+        
+        if (health <= 0 && !isDead)
+        {
+            isDead = true;
             Die();
+        }
     }
 
     public virtual void Die()
     {
-        Destroy(gameObject);
+        // Give XP to player
+        if (player != null && player.TryGetComponent(out PlayerCharacter pc))
+        {
+            XPManager xpManager = FindObjectOfType<XPManager>();
+            if (xpManager != null)
+            {
+                xpManager.AddXP(xpReward);
+            }
+        }
+        
+        LevelManager.Instance.EnemyDefeated();
+        
+        if (audioSource != null && deathSound != null)
+        {
+            audioSource.PlayOneShot(deathSound);
+        }
+
+        if (gemPrefab != null)
+        {
+            Instantiate(gemPrefab, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        }
+        
+        Destroy(gameObject, 1.0f);
     }
 
     // For debug visualization
