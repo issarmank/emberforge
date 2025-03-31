@@ -10,7 +10,7 @@ public class Goblin : Enemy
         base.Awake();
 
         // Assign base values specific to this goblin
-        health = 30f;
+        health = 20f;
         damage = 5f;
         sightRange = 8f;
         attackRange = 1.5f;
@@ -60,8 +60,7 @@ public class Goblin : Enemy
             animator.SetTrigger("Die");
         }
 
-        // Delay destroy to let animation play
-        Destroy(gameObject, 2f);
+        base.Die();
     }
 
 }

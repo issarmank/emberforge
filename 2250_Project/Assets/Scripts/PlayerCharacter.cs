@@ -4,8 +4,12 @@ public class PlayerCharacter : MonoBehaviour
 {
     //stats
     public int health = 100;
-    public int stamina = 50;
+    public int stamina = 100;
     public int gemCount = 0;
+    public int attackStaminaCost = 10;
+    public float staminaRegenRate = 10f; // stamina points per second
+    private float staminaAccumulator = 0f;
+
 
     //Movement settings
     public float moveSpeed = 5f;
@@ -50,6 +54,12 @@ public class PlayerCharacter : MonoBehaviour
             uiManager.UpdateStamina(stamina);
             uiManager.UpdateGems(gemCount);
         }
+        
+        IWeapon startingWeapon = GetComponentInChildren<IWeapon>();
+        if (startingWeapon != null)
+        {
+            equipWeapon(startingWeapon);
+        }
     }
  
 void Update()
@@ -73,6 +83,26 @@ void Update()
             }
         }
         
+        // Regen stamina over time
+        if (stamina < 100)
+        {
+            staminaAccumulator += staminaRegenRate * Time.deltaTime;
+
+            if (staminaAccumulator >= 1f)
+            {
+                int regenPoints = Mathf.FloorToInt(staminaAccumulator);
+                stamina += regenPoints;
+                stamina = Mathf.Min(stamina, 100);
+
+                staminaAccumulator -= regenPoints;
+
+                if (uiManager != null)
+                {
+                    uiManager.UpdateStamina(stamina);
+                }
+            }
+        }
+        
         // Apply gravity every frame 
         moveDirection.y -= gravity * Time.deltaTime;
         
@@ -84,6 +114,11 @@ void Update()
             dodge();
         }
         
+        if (Input.GetMouseButtonDown(0)) // Left click
+        {
+            attack();
+        }
+        
         Vector3 finalMove = (moveDirection + dodgeVelocity) * Time.deltaTime;
         controller.Move(finalMove);
         
@@ -93,10 +128,16 @@ void Update()
     // attack class 
     public void attack()
     {
-        if (currentWeapon != null)
+        
+        if (currentWeapon != null && stamina >= attackStaminaCost)
         {
             currentWeapon.Attack();
-            //possibly going to add stamina reduction when attacking
+            stamina -= attackStaminaCost;
+
+            if (uiManager != null)
+            {
+                uiManager.UpdateStamina(stamina);
+            }
         }
     }
 

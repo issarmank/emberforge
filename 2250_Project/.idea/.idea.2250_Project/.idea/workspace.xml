@@ -5,52 +5,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="090e2435-6587-45da-9588-883294386ceb" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Phase 1.unity" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Phase 1.unity.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows 2.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01 2.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Attack01.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Attack01.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Die01.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Die01.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Idle01.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Idle01.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Move01.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animation/Move01.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animator.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animator/deb_Goblin01.controller" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Animator/deb_Goblin01.controller.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Materials.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Materials/Floor.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Materials/Floor.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Materials/deb_Goblin01.mat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Materials/deb_Goblin01.mat.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Mesh.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Mesh/deb_Goblin01.FBX" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Mesh/deb_Goblin01.FBX.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Prefab/deb_Goblin01.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Prefab/deb_Goblin01.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Scene.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Scene/deb_Goblin01.unity" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Scene/deb_Goblin01.unity.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_AO.tga" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_AO.tga.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_D.tga" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_D.tga.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_M.tga" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_M.tga.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_N.tga" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01/Texture/deb_Goblin01_N.tga.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CharacterCustomizationScripts.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CharacterCustomizationScripts.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CustomizationManager.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CustomizationManager.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/FollowPlayer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FollowPlayer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UIManager.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UIManager.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/Orc Warrior (AleM) 2.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/Stylized Crystal 2.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/SyntyStudios 2.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Goblin.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Goblin.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Orc.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Orc.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/CentralHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/CentralHub.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Enemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Goblin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Goblin.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Orc.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Orc.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Sword.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Sword.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,6 +40,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Controller.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/XPManager.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
@@ -77,7 +53,7 @@
   &quot;keyToString&quot;: {
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;ArmorShopAndProgressionSystem&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -89,7 +65,7 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="/Applications/Unity/Hub/Editor/6000.0.37f1/Unity.app/Contents/MacOS/Unity" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.0.37f1\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath $PROJECT_DIR$ -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -97,7 +73,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="/Applications/Unity/Hub/Editor/6000.0.37f1/Unity.app/Contents/MacOS/Unity" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.0.37f1\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath $PROJECT_DIR$ -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -162,12 +138,36 @@
       <workItem from="1743030539040" duration="123000" />
       <workItem from="1743030995294" duration="268000" />
       <workItem from="1743031317766" duration="792000" />
+      <workItem from="1743385851797" duration="194000" />
+      <workItem from="1743386111249" duration="128000" />
+      <workItem from="1743386689197" duration="942000" />
+      <workItem from="1743387924597" duration="23000" />
+      <workItem from="1743388126263" duration="128000" />
+      <workItem from="1743388437390" duration="1184000" />
+      <workItem from="1743395109014" duration="257000" />
+      <workItem from="1743435008118" duration="725000" />
+      <workItem from="1743436931715" duration="503000" />
+      <workItem from="1743437486852" duration="169000" />
+      <workItem from="1743437921825" duration="233000" />
+      <workItem from="1743438230288" duration="5000" />
+      <workItem from="1743438588817" duration="139000" />
+      <workItem from="1743438870908" duration="277000" />
+      <workItem from="1743439202610" duration="1414000" />
+      <workItem from="1743440817833" duration="106000" />
+      <workItem from="1743441078712" duration="343000" />
+      <workItem from="1743441505138" duration="194000" />
+      <workItem from="1743441768672" duration="71000" />
+      <workItem from="1743441894862" duration="430000" />
+      <workItem from="1743442730057" duration="727000" />
+      <workItem from="1743443532425" duration="748000" />
+      <workItem from="1743445020512" duration="11000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="true" />
   <component name="UnityProjectDiscoverer">
     <option name="hasUnityReference" value="true" />

@@ -3,22 +3,43 @@ using UnityEngine;
 public class Sword : MonoBehaviour, IWeapon
 {
     public int damage = 10;
-    public float attackSpeed = 1.2f;
+    public float attackRange = 2f;
+    public Transform attackOriginReference; // drag the player here
 
-    // This method is called to perform a basic attack
     public void Attack()
     {
-        // Insert your sword attack logic (animations, hit detection, etc.)
-        Debug.Log("Sword attack executed.");
-    }
+        if (attackOriginReference == null)
+        {
+            return;
+        }
 
-    // This method is for any special attack of the sword
-    public void SpecialAttack()
+        Vector3 attackOrigin = attackOriginReference.position + attackOriginReference.forward * 1.5f;
+        Collider[] hits = Physics.OverlapSphere(attackOrigin, attackRange);
+
+        foreach (Collider hit in hits)
+        {
+            if (hit.CompareTag("Enemy"))
+            {
+                Enemy enemy = hit.GetComponentInParent<Enemy>();
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(damage);
+                }
+            }
+        }
+    }
+    
+    void OnDrawGizmosSelected()
     {
-        // Insert special attack logic
-        Debug.Log("Sword special attack executed.");
-    }
+        if (attackOriginReference == null) return;
 
+        Gizmos.color = Color.red;
+        Vector3 attackOrigin = attackOriginReference.position + attackOriginReference.forward * 1.5f;
+        Gizmos.DrawWireSphere(attackOrigin, attackRange);
+    }
+    
+    public void SpecialAttack() { }
+    
     // This method upgrades the sword’s damage based on the level passed
     public void Upgrade(int level)
     {

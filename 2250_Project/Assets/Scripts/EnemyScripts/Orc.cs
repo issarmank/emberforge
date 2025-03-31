@@ -61,8 +61,8 @@ public class Orc : Enemy
             animator.SetTrigger("Die");
         }
 
-        // Wait for death animation before destroying
-        Destroy(gameObject, 2.5f);
+        base.Die();
+
     }
 }
 
