@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerCharacter : MonoBehaviour
 {
@@ -59,6 +60,26 @@ public class PlayerCharacter : MonoBehaviour
             uiManager.UpdateStamina(stamina);
             uiManager.UpdateGems(gemCount);
         }
+        
+        if (SceneManager.GetActiveScene().name == "CentralHub")
+        {
+            gemCount = GameManager.Instance.totalGems;
+
+            if (uiManager != null)
+            {
+                uiManager.UpdateGems(gemCount);
+            }
+        }
+        else
+        {
+            gemCount = 0;
+            if (uiManager != null)
+            {
+                uiManager.UpdateGems(gemCount);
+            }
+        }
+        Debug.Log("🌍 Scene: " + SceneManager.GetActiveScene().name);
+        Debug.Log("🪙 Gems displayed in hub: " + gemCount);
         
         audioSource = GetComponent<AudioSource>();
         
@@ -189,14 +210,20 @@ void Update()
     }
 
    //get collection class
-    public void collectGem(int amount)
-    {
-        gemCount += amount;
-        if (uiManager != null)
-        {
-            uiManager.UpdateGems(gemCount);
-        }
-    }
+   public void collectGem(int amount)
+   {
+       gemCount += amount;
+       
+       if (GameManager.Instance != null)
+       {
+           GameManager.Instance.AddGems(amount); // Save to global total
+       }
+       
+       if (uiManager != null)
+       {
+           uiManager.UpdateGems(gemCount);
+       }
+   }
 
     // class for equipping new weapons
     public void equipWeapon(IWeapon newWeapon)

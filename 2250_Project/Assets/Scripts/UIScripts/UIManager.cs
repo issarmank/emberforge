@@ -9,6 +9,14 @@ public class UIManager : MonoBehaviour
     public Slider staminaBar;
     public TextMeshProUGUI gemTextTMP; 
 
+    void Start()
+    {
+        if (gemTextTMP != null && GameManager.Instance != null)
+        {
+            gemTextTMP.text = GameManager.Instance.totalGems.ToString();
+        }
+    }
+    
     // Update the Health Bar
     public void UpdateHealth(int value)
     {
