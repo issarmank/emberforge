@@ -6,6 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="090e2435-6587-45da-9588-883294386ceb" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -145,6 +147,12 @@
       <workItem from="1743449302161" duration="127000" />
       <workItem from="1743449481437" duration="51000" />
       <workItem from="1743449713792" duration="65000" />
+      <workItem from="1743450212158" duration="116000" />
+      <workItem from="1743451518292" duration="97000" />
+      <workItem from="1743451712648" duration="59000" />
+      <workItem from="1743452272914" duration="84000" />
+      <workItem from="1743452533652" duration="25000" />
+      <workItem from="1743452765434" duration="67000" />
     </task>
     <servers />
   </component>

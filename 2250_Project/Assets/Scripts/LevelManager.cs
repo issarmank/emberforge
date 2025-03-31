@@ -5,6 +5,7 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
     public ObjectiveUIManager objectiveUI;
+    public LevelTimer levelTimer;
 
 
     private int totalEnemies = 0;
@@ -56,9 +57,17 @@ public class LevelManager : MonoBehaviour
     {
         if (enemiesDefeated >= totalEnemies && bossDefeated && shardCollected)
         {
-            Debug.Log("🏆 LEVEL COMPLETE!");
-            // You can trigger UI, scene load, animation, etc.
-            // SceneManager.LoadScene("HubScene");
+            LevelCompleted();
+        }
+    }
+    
+    private void LevelCompleted()
+    {
+        if (levelTimer != null)
+        {
+            levelTimer.StopTimer();
+            int stars = levelTimer.GetStarsEarned();
+            FindObjectOfType<GameUIManager>()?.ShowWinText(stars);
         }
     }
 }

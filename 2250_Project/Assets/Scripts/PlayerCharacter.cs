@@ -6,7 +6,7 @@ public class PlayerCharacter : MonoBehaviour
     public int health = 100;
     public int stamina = 100;
     public int gemCount = 0;
-    public int attackStaminaCost = 10;
+    public int attackStaminaCost = 7;
     public float staminaRegenRate = 10f; // stamina points per second
     private float staminaAccumulator = 0f;
     public Transform spawnPoint;
@@ -272,6 +272,7 @@ void Update()
     
     private void DieAndRespawn()
     {
+        FindObjectOfType<GameUIManager>()?.ShowDeathText();
         isDead = true;
         controller.enabled = false;  // Prevents movement
         
