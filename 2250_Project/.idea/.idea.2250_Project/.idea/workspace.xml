@@ -5,27 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="090e2435-6587-45da-9588-883294386ceb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows 2.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01 2.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prebuilt Assets/DacingEyebrows/deb_Goblin01.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/Orc Warrior (AleM) 2.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/Stylized Crystal 2.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/SyntyStudios 2.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Goblin.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Goblin.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Orc.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Orc.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/CentralHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/CentralHub.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Enemy.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Goblin.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Goblin.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Orc.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemyScripts/Orc.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Sword.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Sword.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,7 +34,7 @@
   &quot;keyToString&quot;: {
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;OrcCavernTouchUps&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -161,6 +142,9 @@
       <workItem from="1743442730057" duration="727000" />
       <workItem from="1743443532425" duration="748000" />
       <workItem from="1743445020512" duration="11000" />
+      <workItem from="1743449302161" duration="127000" />
+      <workItem from="1743449481437" duration="51000" />
+      <workItem from="1743449713792" duration="65000" />
     </task>
     <servers />
   </component>

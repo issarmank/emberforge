@@ -9,7 +9,12 @@ public class PlayerCharacter : MonoBehaviour
     public int attackStaminaCost = 10;
     public float staminaRegenRate = 10f; // stamina points per second
     private float staminaAccumulator = 0f;
-
+    public Transform spawnPoint;
+    public float respawnDelay = 1f;  // Seconds to wait before respawning
+    private bool isDead = false;
+    public AudioClip hurtSound;
+    public AudioClip deathSound;
+    private AudioSource audioSource;
 
     //Movement settings
     public float moveSpeed = 5f;
@@ -54,6 +59,8 @@ public class PlayerCharacter : MonoBehaviour
             uiManager.UpdateStamina(stamina);
             uiManager.UpdateGems(gemCount);
         }
+        
+        audioSource = GetComponent<AudioSource>();
         
         IWeapon startingWeapon = GetComponentInChildren<IWeapon>();
         if (startingWeapon != null)
@@ -163,6 +170,9 @@ void Update()
         health -= amount;
         if (health < 0) health = 0;
 
+        if (hurtSound != null && audioSource != null)
+            audioSource.PlayOneShot(hurtSound);
+        
         if (uiManager != null)
         {
             uiManager.UpdateHealth(health);
@@ -171,8 +181,10 @@ void Update()
         // check for character death
         if (health <= 0)
         {
-            Debug.Log("Player is dead!");
-            // add logic for when character dies later
+            if (deathSound != null && audioSource != null)
+                audioSource.PlayOneShot(deathSound);
+            
+            DieAndRespawn();
         }
     }
 
@@ -256,5 +268,29 @@ void Update()
             
             if (!auraParticles.isPlaying)
                 auraParticles.Play();
+    }
+    
+    private void DieAndRespawn()
+    {
+        isDead = true;
+        controller.enabled = false;  // Prevents movement
+        
+        Invoke(nameof(Respawn), respawnDelay);
+    }
+
+    private void Respawn()
+    {
+        transform.position = spawnPoint.position;
+        health = 100;
+        stamina = 100;
+
+        if (uiManager != null)
+        {
+            uiManager.UpdateHealth(health);
+            uiManager.UpdateStamina(stamina);
+        }
+
+        controller.enabled = true;
+        isDead = false;
     }
 }
