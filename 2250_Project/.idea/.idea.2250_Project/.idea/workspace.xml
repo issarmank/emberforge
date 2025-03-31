@@ -6,12 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="090e2435-6587-45da-9588-883294386ceb" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.2250_Project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/New Terrain 1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/New Terrain 1.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prebuilt Assets/Stylized Crystal/Prefab/crystal_17_2.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prebuilt Assets/Stylized Crystal/Prefab/crystal_17_2.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/OrcsCavernScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/LevelTimer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/LevelTimer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerCharacter.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -161,7 +155,8 @@
       <workItem from="1743455170950" duration="49000" />
       <workItem from="1743456472957" duration="442000" />
       <workItem from="1743457026641" duration="1070000" />
-      <workItem from="1743458341693" duration="1147000" />
+      <workItem from="1743458341693" duration="1462000" />
+      <workItem from="1743459854889" duration="228000" />
     </task>
     <servers />
   </component>
