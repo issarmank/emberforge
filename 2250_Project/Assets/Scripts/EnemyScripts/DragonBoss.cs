@@ -7,35 +7,26 @@ public class DragonBoss : Enemy
 
     protected override void Start()
     {
-        
-        player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        agent = GetComponent<NavMeshAgent>();
-        
-        if (FinalLevelManager.Instance != null)
-        {
-            FinalLevelManager.Instance.RegisterBoss();
-        }
-        
+        base.Start();
 
         // Dragon-specific stats
-        health = 700f;           // Higher health for the dragon
+        health = 500f;           // Higher health for the dragon
         damage = 25f;            // Stronger damage output
-        sightRange = 100f;       // Can see the player from further away
-        attackRange = 30f;       // Attack range 
-        walkPointRange = 100f;   // Patrol area size
-        timeBetweenAttacks = 5f; // Attack cooldown
+        sightRange = 100f;        // Can see the player from further away
+        attackRange = 30f;        // Attack range 
+        walkPointRange = 100f;    // Patrol area size
+        timeBetweenAttacks = 2.5f; // attach speed
 
         // Adjust NavMeshAgent settings for the dragon
-        agent.speed = 4f;        
-        agent.angularSpeed = 120f;
+        agent.speed = 4f;        // Dragon's movement speed
+        agent.angularSpeed = 120f; // How quickly the dragon turns
 
-        // Retrieve the Animator from the dragon’s model 
+        // Retrieve the Animator from the dragon's model (assumes it's on a child object)
         animator = GetComponentInChildren<Animator>();
     }
 
     protected override void Update()
     {
-        // Use the Enemy base Update logic 
         base.Update();
         
         Debug.Log("In Sight Range: " + playerInSightRange + " | In Attack Range: " + playerInAttackRange);
@@ -75,24 +66,12 @@ public class DragonBoss : Enemy
 
     public override void Die()
     {
-        // Trigger the dragon’s death animation \
+        // Trigger the dragon's death animation
         if (animator != null)
         {
             animator.SetTrigger("Die");
         }
-        
-        if (FinalLevelManager.Instance != null)
-        {
-            FinalLevelManager.Instance.BossDefeated();
-        }
 
-        // Spawn gem
-        if (gemPrefab != null)
-        {
-            Instantiate(gemPrefab, transform.position + Vector3.up * 1.5f, Quaternion.identity);
-        }
-
-        // Destroy the dragon
-        Destroy(gameObject, 1.0f);
+        base.Die();
     }
 }
