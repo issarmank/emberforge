@@ -85,6 +85,9 @@ public class PlayerCharacter : MonoBehaviour
 void Update()
     {
         
+        if (isDead)
+            return;
+        
         if (controller.isGrounded)
         {
           
