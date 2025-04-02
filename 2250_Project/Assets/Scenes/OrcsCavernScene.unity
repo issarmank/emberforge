@@ -4321,6 +4321,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8398016585929970315, guid: c553889bc30d615458330a608f43ec23, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8430538741374604206, guid: c553889bc30d615458330a608f43ec23, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
