@@ -18,7 +18,7 @@ public class DragonBoss : Enemy
         
 
         // Dragon-specific stats
-        health = 500f;           // Higher health for the dragon
+        health = 700f;           // Higher health for the dragon
         damage = 25f;            // Stronger damage output
         sightRange = 100f;       // Can see the player from further away
         attackRange = 30f;       // Attack range 
