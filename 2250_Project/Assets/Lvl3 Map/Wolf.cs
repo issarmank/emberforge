@@ -10,8 +10,8 @@ public class Wolf : Enemy
         base.Start();
 
         // Boss stats
-        health = 250f;
-        damage = 25f;
+        health = 100f;
+        damage = 10f;
         sightRange = 12f;
         attackRange = 3f;
         walkPointRange = 10f;
