@@ -1,0 +1,86 @@
+using UnityEngine;
+using DialogueEditor;
+
+public class PlayerController : MonoBehaviour
+{
+    public float mouseSensitivity = 2f;
+    public Transform playerCamera;
+    private float verticalRotation = 0f;
+    private bool isCursorLocked = true;
+
+    void Start()
+    {
+        // Lock cursor at start
+        LockCursor();
+    }
+
+    void Update()
+    {
+        // Check if conversation manager exists and is active
+        bool isInConversation = ConversationManager.Instance != null && ConversationManager.Instance.IsConversationActive;
+
+        if (!isInConversation)
+        {
+            // Only rotate if not in conversation
+            HandleRotation();
+            
+            // Lock cursor if escaped from conversation
+            if (!isCursorLocked)
+            {
+                LockCursor();
+            }
+        }
+        else
+        {
+            // Unlock cursor during conversation
+            if (isCursorLocked)
+            {
+                UnlockCursor();
+            }
+        }
+
+        // Manual cursor lock toggle (for testing)
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (isCursorLocked)
+                UnlockCursor();
+            else
+                LockCursor();
+        }
+    }
+
+    void HandleRotation()
+    {
+        if (!isCursorLocked) return;
+
+        // Get mouse input
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+
+        
+
+        // Rotate the camera up/down
+        verticalRotation -= mouseY;
+        verticalRotation = Mathf.Clamp(verticalRotation, -90f, 90f);
+        playerCamera.localRotation = Quaternion.Euler(verticalRotation, 0f, 0f);
+
+        // Rotate the player left/right
+        transform.Rotate(Vector3.up * mouseX);
+        
+        
+    }
+
+    void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        isCursorLocked = true;
+    }
+
+    void UnlockCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        isCursorLocked = false;
+    }
+} 
