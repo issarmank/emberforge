@@ -55,7 +55,7 @@ public abstract class Enemy : MonoBehaviour, IEnemy
         if (playerInSightRange && playerInAttackRange) AttackPlayer();
     }
 
-    public void Patrol()
+    public virtual void Patrol()
     {
         if (!walkPointSet)
         {
