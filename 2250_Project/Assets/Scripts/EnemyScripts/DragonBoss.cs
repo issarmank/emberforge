@@ -10,12 +10,12 @@ public class DragonBoss : Enemy
         base.Start();
 
         // Dragon-specific stats
-        health = 500f;           // Higher health for the dragon
+        health = 700f;           // Higher health for the dragon
         damage = 25f;            // Stronger damage output
         sightRange = 100f;        // Can see the player from further away
         attackRange = 30f;        // Attack range 
         walkPointRange = 100f;    // Patrol area size
-        timeBetweenAttacks = 2.5f; // attach speed
+        timeBetweenAttacks = 4f; // attach speed
 
         // Adjust NavMeshAgent settings for the dragon
         agent.speed = 4f;        // Dragon's movement speed

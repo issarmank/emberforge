@@ -2,12 +2,14 @@ using UnityEngine;
 
 public class LavaDamage : MonoBehaviour
 {
-    public float damagePerSecond = 50f;
+    public float damagePerSecond = 10f;
     public bool onlyAffectsPlayer = true;
 
     private void OnTriggerStay(Collider other)
     {
-        // Check if it's the player
+        if (onlyAffectsPlayer && !other.CompareTag("Player"))
+            return;
+
         PlayerCharacter player = other.GetComponent<PlayerCharacter>();
         if (player != null)
         {
