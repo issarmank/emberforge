@@ -145,4 +145,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50564bb1110f10f4fa26999846eda0af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneToLoad: 
+  sceneToLoad: Level 1
+  promptPanel: {fileID: 6633480933073856871}
