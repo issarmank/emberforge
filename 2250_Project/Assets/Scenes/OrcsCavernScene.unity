@@ -3110,52 +3110,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 852406934}
   m_CullTransparentMesh: 1
---- !u!1 &871665490
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 871665492}
-  - component: {fileID: 871665491}
-  m_Layer: 0
-  m_Name: LevelManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &871665491
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871665490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbae59db7ba642ee84f948290f966fb5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objectiveUI: {fileID: 909007787}
-  levelTimer: {fileID: 885583606}
---- !u!4 &871665492
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871665490}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.7295938, y: 1.8049626, z: 66.549545}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &885583605
 GameObject:
   m_ObjectHideFlags: 0
@@ -6770,6 +6724,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2bda435707929b849b17afdf75aaf6c0, type: 3}
+--- !u!1001 &3545511882016252580
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7295938
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.8049626
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 66.549545
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 557383519554367306, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3759600337520612939, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: levelTimer
+      value: 
+      objectReference: {fileID: 885583606}
+    - target: {fileID: 3759600337520612939, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: objectiveUI
+      value: 
+      objectReference: {fileID: 909007787}
+    - target: {fileID: 8425051317585221093, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
+      propertyPath: m_Name
+      value: LevelManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3269f5672b8d32f47974d9f5c7491683, type: 3}
 --- !u!1001 &8197106099509316824
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6843,7 +6862,7 @@ SceneRoots:
   - {fileID: 1160284722}
   - {fileID: 910705320}
   - {fileID: 3751893}
-  - {fileID: 871665492}
+  - {fileID: 3545511882016252580}
   - {fileID: 973522022}
   - {fileID: 1727405623}
   - {fileID: 1907192630}

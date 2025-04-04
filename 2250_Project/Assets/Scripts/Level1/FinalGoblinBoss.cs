@@ -1,23 +1,22 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class FinalGoblinBoss : Enemy
 {
     private Animator animator;
-    private bool isPhaseTwo = false;
-    private float phaseTwoHealthThreshold = 125f; // 50% of 250
 
     protected override void Start()
     {
         base.Start();
 
-        // Phase 1 stats
+        // Boss stats
         health = 250f;
-        damage = 20f;
-        sightRange = 14f;
-        attackRange = 2.5f;
+        damage = 25f;
+        sightRange = 12f;
+        attackRange = 3f;
         walkPointRange = 10f;
-        timeBetweenAttacks = 1.8f;
-        agent.speed = 3.5f;
+        timeBetweenAttacks = 2f;
+        agent.speed = 2.5f;
         agent.angularSpeed = 120f;
 
         animator = GetComponentInChildren<Animator>();
@@ -27,32 +26,11 @@ public class FinalGoblinBoss : Enemy
     {
         base.Update();
 
+        // Update walk/run animation based on agent velocity
         if (animator != null)
         {
             animator.SetFloat("Speed", agent.velocity.magnitude);
         }
-
-        if (!isPhaseTwo && health <= phaseTwoHealthThreshold)
-        {
-            EnterPhaseTwo();
-        }
-    }
-
-    private void EnterPhaseTwo()
-    {
-        isPhaseTwo = true;
-
-        // Buff stats
-        damage = 35f;
-        agent.speed = 5.5f;
-        timeBetweenAttacks = 1.2f;
-
-        if (animator != null)
-        {
-            animator.SetTrigger("PhaseTwo");
-        }
-
-        Debug.Log("Final Goblin Boss has entered Phase 2!");
     }
 
     public override void AttackPlayer()
@@ -90,10 +68,9 @@ public class FinalGoblinBoss : Enemy
         {
             animator.SetTrigger("Death");
         }
-
+        
         LevelManager.Instance.BossDefeated();
-
+        
         base.Die();
     }
 }
-
