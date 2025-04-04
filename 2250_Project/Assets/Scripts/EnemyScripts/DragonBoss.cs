@@ -7,7 +7,14 @@ public class DragonBoss : Enemy
 
     protected override void Start()
     {
-        base.Start();
+        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        
+        agent = GetComponent<NavMeshAgent>();
+        
+        if (FinalLevelManager.Instance != null)
+        {
+            FinalLevelManager.Instance.RegisterBoss();
+        }
 
         // Dragon-specific stats
         health = 700f;           // Higher health for the dragon
@@ -66,12 +73,22 @@ public class DragonBoss : Enemy
 
     public override void Die()
     {
-        // Trigger the dragon's death animation
         if (animator != null)
         {
             animator.SetTrigger("Die");
         }
+        
+        if (FinalLevelManager.Instance != null)
+        {
+            FinalLevelManager.Instance.BossDefeated();
+        }
+        
+        if (gemPrefab != null)
+        {
+            Instantiate(gemPrefab, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        }
 
-        base.Die();
+        // Destroy the dragon
+        Destroy(gameObject, 1.0f);
     }
 }
