@@ -417,7 +417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -632,7 +632,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -1218,7 +1218,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -1283,7 +1283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -1644,7 +1644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -1849,7 +1849,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -2070,7 +2070,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -2145,7 +2145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
@@ -2600,7 +2600,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4850543167846112128, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8465940106609748890, guid: e12046c1afd85854f99538dbad79cf09, type: 3}
       propertyPath: gemPrefab
