@@ -7845,7 +7845,7 @@ PrefabInstance:
       objectReference: {fileID: 1737127850}
     - target: {fileID: 1917197640744019396, guid: b6a60d56a7636b24ca427bc2aeae2375, type: 3}
       propertyPath: sceneToLoad
-      value: AbandonedFortress
+      value: Level 1
       objectReference: {fileID: 0}
     - target: {fileID: 5163318738277286049, guid: b6a60d56a7636b24ca427bc2aeae2375, type: 3}
       propertyPath: m_LocalPosition.x
