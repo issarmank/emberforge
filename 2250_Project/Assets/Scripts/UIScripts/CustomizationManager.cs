@@ -22,6 +22,18 @@ public class CustomizationManager : MonoBehaviour
             currentSkinToneIndex = savedIndex;
             playerRenderer.material = skinToneMaterials[savedIndex];
         }
+        
+        // Make sure the panel is hidden at start
+        customizationPanel.SetActive(false);
+    }
+    
+    void Update()
+    {
+        // Check for P key press to toggle customization panel
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            ToggleCustomizationPanel();
+        }
     }
     
     public void ToggleCustomizationPanel()

@@ -4808,20 +4808,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CurrentIDCounter: 19
-  json: '{"Options":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":213,"yPos":101},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"How
-    do I move?","parentUIDs":[0],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":574,"yPos":98},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Where
-    should I go?","parentUIDs":[0],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":540,"yPos":514},"ID":12,"ParamActions":[],"TMPFontGUID":null,"Text":"How
-    do I move?","parentUIDs":[9],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":53,"yPos":513},"ID":14,"ParamActions":[],"TMPFontGUID":null,"Text":"Where
-    should I go?","parentUIDs":[5],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":18}],"EditorInfo":{"isRoot":false,"xPos":268,"yPos":515},"ID":15,"ParamActions":[],"TMPFontGUID":null,"Text":"No","parentUIDs":[5],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":18}],"EditorInfo":{"isRoot":false,"xPos":754,"yPos":515},"ID":16,"ParamActions":[],"TMPFontGUID":null,"Text":"No","parentUIDs":[9],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1},{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":true,"xPos":405,"yPos":-50},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome
-    to the Emberforge!","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":155,"yPos":226},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Use
+  json: '{"Options":[{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":137,"yPos":-139},"ID":1,"ParamActions":[],"TMPFontGUID":null,"Text":"How
+    do I move?","parentUIDs":[0],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":498,"yPos":-142},"ID":3,"ParamActions":[],"TMPFontGUID":null,"Text":"Where
+    should I go?","parentUIDs":[0],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":2}],"EditorInfo":{"isRoot":false,"xPos":464,"yPos":274},"ID":12,"ParamActions":[],"TMPFontGUID":null,"Text":"How
+    do I move?","parentUIDs":[9],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":4}],"EditorInfo":{"isRoot":false,"xPos":-23,"yPos":273},"ID":14,"ParamActions":[],"TMPFontGUID":null,"Text":"Where
+    should I go?","parentUIDs":[5],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":18}],"EditorInfo":{"isRoot":false,"xPos":192,"yPos":275},"ID":15,"ParamActions":[],"TMPFontGUID":null,"Text":"No","parentUIDs":[5],"SpeechUID":-1},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":18}],"EditorInfo":{"isRoot":false,"xPos":678,"yPos":275},"ID":16,"ParamActions":[],"TMPFontGUID":null,"Text":"No","parentUIDs":[9],"SpeechUID":-1}],"Parameters":[],"SpeechNodes":[{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":1},{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":3}],"EditorInfo":{"isRoot":true,"xPos":329,"yPos":-290},"ID":0,"ParamActions":[],"TMPFontGUID":null,"Text":"Welcome
+    to the Emberforge!","parentUIDs":[],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":5}],"EditorInfo":{"isRoot":false,"xPos":79,"yPos":-14},"ID":2,"ParamActions":[],"TMPFontGUID":null,"Text":"Use
     W to go forward, S to go back, A to go left and D to go right. Use your mouse
-    to look around and left click to attack.","parentUIDs":[1,12],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":9}],"EditorInfo":{"isRoot":false,"xPos":635,"yPos":224},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"To
+    to look around and left click to attack.","parentUIDs":[1,12],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableSpeechConnection:#DialogueEditor","Conditions":[],"NodeUID":9}],"EditorInfo":{"isRoot":false,"xPos":559,"yPos":-16},"ID":4,"ParamActions":[],"TMPFontGUID":null,"Text":"To
     your left, behind me are the portals to worlds that need your help! Talk to the
-    others to know what help they need!","parentUIDs":[3,14],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":14},{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":15}],"EditorInfo":{"isRoot":false,"xPos":160,"yPos":378},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Anything
-    else?","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":12},{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":16}],"EditorInfo":{"isRoot":false,"xPos":634,"yPos":377},"ID":9,"ParamActions":[],"TMPFontGUID":null,"Text":"Anything
-    else?","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":414,"yPos":659},"ID":18,"ParamActions":[],"TMPFontGUID":null,"Text":"Alright
+    others to know what help they need!","parentUIDs":[3,14],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":14},{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":15}],"EditorInfo":{"isRoot":false,"xPos":84,"yPos":138},"ID":5,"ParamActions":[],"TMPFontGUID":null,"Text":"Anything
+    else?","parentUIDs":[2],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":12},{"__type":"EditableOptionConnection:#DialogueEditor","Conditions":[],"NodeUID":16}],"EditorInfo":{"isRoot":false,"xPos":558,"yPos":137},"ID":9,"ParamActions":[],"TMPFontGUID":null,"Text":"Anything
+    else?","parentUIDs":[4],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0},{"Connections":[],"EditorInfo":{"isRoot":false,"xPos":338,"yPos":419},"ID":18,"ParamActions":[],"TMPFontGUID":null,"Text":"Alright
     warrior, good luck! Make sure to check the armourer to your left aswell when
-    you find coins!","parentUIDs":[16,15],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0}]}'
+    you find coins, and you can customize yourself by clicking P!","parentUIDs":[15,16],"AdvanceDialogueAutomatically":false,"AudioGUID":null,"AutoAdvanceShouldDisplayOption":false,"IconGUID":null,"Name":"Tutorial","OptionUIDs":null,"SpeechUID":0,"TimeUntilAdvance":0,"Volume":0}]}'
   saveVersion: 110
   DefaultName: 
   DefaultSprite: {fileID: 0}
@@ -9228,7 +9228,7 @@ MonoBehaviour:
   gemsRequiredForArmor1: 10
   gemsRequiredForArmor2: 25
   gemsRequiredForArmor3: 50
-  customizeButton: {fileID: 1889844733}
+  customizeButton: {fileID: 0}
 --- !u!4 &1805855735
 Transform:
   m_ObjectHideFlags: 0
@@ -9832,11 +9832,6 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6285663948431922055, guid: 3ea80c661d7109c4b8d19bfe7bb18b53, type: 3}
   m_PrefabInstance: {fileID: 522089696467374997}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1889844733 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8956525516331363054, guid: c553889bc30d615458330a608f43ec23, type: 3}
-  m_PrefabInstance: {fileID: 804305454561450417}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1891776116 stripped
 Transform:
@@ -11183,6 +11178,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2158566623838244477, guid: c553889bc30d615458330a608f43ec23, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -823
+      objectReference: {fileID: 0}
+    - target: {fileID: 2158566623838244477, guid: c553889bc30d615458330a608f43ec23, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 483
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882976564673451054, guid: c553889bc30d615458330a608f43ec23, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 836
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882976564673451054, guid: c553889bc30d615458330a608f43ec23, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 461
+      objectReference: {fileID: 0}
     - target: {fileID: 4962287549740583179, guid: c553889bc30d615458330a608f43ec23, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -11279,8 +11290,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9174044551759327611, guid: c553889bc30d615458330a608f43ec23, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 836
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174044551759327611, guid: c553889bc30d615458330a608f43ec23, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 487
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8956525516331363054, guid: c553889bc30d615458330a608f43ec23, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8430538741374604206, guid: c553889bc30d615458330a608f43ec23, type: 3}
       insertIndex: -1

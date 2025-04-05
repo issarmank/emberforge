@@ -11322,6 +11322,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 314
       objectReference: {fileID: 0}
+    - target: {fileID: 7767453023988998738, guid: 59b8b15561e57b74891c195ddfe42b4e, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8690622355777918992, guid: 59b8b15561e57b74891c195ddfe42b4e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -11403,7 +11407,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4527087264430342685, guid: 59b8b15561e57b74891c195ddfe42b4e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 59b8b15561e57b74891c195ddfe42b4e, type: 3}

@@ -9,22 +9,38 @@ public class PlayerController : MonoBehaviour
     private bool isCursorLocked = true;
     private bool isLevelComplete = false;
     private bool isInPortalZone = false;
+    private bool isCustomizationOpen = false;
 
+    // Reference to the customization panel
+    private GameObject customizationPanel;
 
     void Start()
     {
         // Lock cursor at start
         LockCursor();
+        
+        // Find the customization panel in the scene
+        CustomizationManager customizationManager = FindObjectOfType<CustomizationManager>();
+        if (customizationManager != null)
+        {
+            customizationPanel = customizationManager.customizationPanel;
+        }
     }
 
     void Update()
     {
+        // Update customization panel status
+        if (customizationPanel != null)
+        {
+            isCustomizationOpen = customizationPanel.activeSelf;
+        }
+
         // Check if conversation manager exists and is active
         bool isInConversation = ConversationManager.Instance != null && ConversationManager.Instance.IsConversationActive;
 
-        if (!isInConversation && !isLevelComplete && !isInPortalZone)
+        if (!isInConversation && !isLevelComplete && !isInPortalZone && !isCustomizationOpen)
         {
-            // Only rotate if not in conversation or portal zone
+            // Only rotate if not in conversation or portal zone or customization
             HandleRotation();
             
             // Lock cursor if escaped from conversation or portal
@@ -35,7 +51,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // Unlock cursor during conversation or in portal zone
+            // Unlock cursor during conversation or in portal zone or customization
             if (isCursorLocked)
             {
                 UnlockCursor();
