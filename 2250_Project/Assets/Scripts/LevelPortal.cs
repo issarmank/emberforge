@@ -6,6 +6,7 @@ public class LevelPortal : MonoBehaviour
     public string sceneToLoad;
     public GameObject promptPanel;
     private bool playerInZone = false;
+    private PlayerController playerController;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -13,6 +14,18 @@ public class LevelPortal : MonoBehaviour
         {
             playerInZone = true;
             promptPanel.SetActive(true);
+            
+            // Get reference to player controller if we don't have it yet
+            if (playerController == null)
+            {
+                playerController = other.GetComponent<PlayerController>();
+            }
+            
+            // Notify player controller to unlock cursor
+            if (playerController != null)
+            {
+                playerController.OnEnterPortal();
+            }
         }
     }
     
@@ -22,6 +35,12 @@ public class LevelPortal : MonoBehaviour
         {
             playerInZone = false;
             promptPanel.SetActive(false);
+            
+            // Notify player controller to lock cursor
+            if (playerController != null)
+            {
+                playerController.OnExitPortal();
+            }
         }
     }
 
