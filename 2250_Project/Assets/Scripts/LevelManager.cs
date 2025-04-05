@@ -69,5 +69,7 @@ public class LevelManager : MonoBehaviour
             int stars = levelTimer.GetStarsEarned();
             FindObjectOfType<GameUIManager>()?.ShowWinText(stars);
         }
+        // Unlock cursor for win UI interaction
+        FindObjectOfType<PlayerController>()?.OnLevelComplete();
     }
 }

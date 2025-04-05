@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
     public Transform playerCamera;
     private float verticalRotation = 0f;
     private bool isCursorLocked = true;
+    private bool isLevelComplete = false;
+
 
     void Start()
     {
@@ -19,7 +21,7 @@ public class PlayerController : MonoBehaviour
         // Check if conversation manager exists and is active
         bool isInConversation = ConversationManager.Instance != null && ConversationManager.Instance.IsConversationActive;
 
-        if (!isInConversation)
+        if (!isInConversation && !isLevelComplete)
         {
             // Only rotate if not in conversation
             HandleRotation();
@@ -83,4 +85,11 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = true;
         isCursorLocked = false;
     }
+    
+    public void OnLevelComplete()
+    {
+        isLevelComplete = true;
+        UnlockCursor(); // unlocks the cursor to allow UI interaction
+    }
+
 } 
