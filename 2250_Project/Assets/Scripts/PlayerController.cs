@@ -108,6 +108,7 @@ public class PlayerController : MonoBehaviour
         isLevelComplete = true;
         UnlockCursor(); // unlocks the cursor to allow UI interaction
     }
+    
 
     public void OnEnterPortal()
     {
