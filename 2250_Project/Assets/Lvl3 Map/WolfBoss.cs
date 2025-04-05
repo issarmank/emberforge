@@ -50,18 +50,38 @@ public class WolfBoss : Enemy
     {
         base.Update();
 
+        // Keep wolf rotation flat - don't pitch up or down
+        KeepRotationFlat();
+
         if (animator != null && !isDead)
         {
             // Only update movement animation if not attacking or hit
             if (!isAttacking && !isHit)
             {
+                // Get the actual velocity magnitude
                 float speed = agent.velocity.magnitude;
-                // Normalize speed to a 0-1 range for better animation transitions
-                float normalizedSpeed = speed / agent.speed;
-                animator.SetFloat("Speed", normalizedSpeed);
                 
-                // Debug speed value
-                Debug.Log($"Wolf Speed: {normalizedSpeed:F2}");
+                // Debug the actual speed value
+                Debug.Log($"Wolf Actual Speed: {speed:F2}");
+                
+                // Don't normalize the speed for animation - use a higher threshold for better detection
+                // This ensures the animator receives values high enough to trigger transitions
+                animator.SetFloat("Speed", speed);
+                
+                // Explicitly trigger walk/run animation if moving
+                if (speed > 0.2f)
+                {
+                    if (speed > 2.0f)
+                    {
+                        // Directly trigger run animation for more reliable state change
+                        animator.SetTrigger("run");
+                    }
+                    else
+                    {
+                        // Directly trigger walk animation for more reliable state change
+                        animator.SetTrigger("walk");
+                    }
+                }
             }
             else
             {
@@ -93,6 +113,23 @@ public class WolfBoss : Enemy
         }
     }
 
+    public override void ChasePlayer()
+    {
+        // Force speed to maximum when chasing
+        if (agent != null)
+        {
+            agent.speed = 2.5f; // Ensure maximum speed when chasing
+        }
+        
+        base.ChasePlayer();
+        
+        // Force run animation when chasing
+        if (animator != null)
+        {
+            animator.SetTrigger("run");
+        }
+    }
+
     public override void Patrol()
     {
         // Stay in place, don't patrol
@@ -113,7 +150,9 @@ public class WolfBoss : Enemy
         if (isDead || isAttacking || isHit) return;
 
         agent.SetDestination(transform.position);
-        transform.LookAt(player);
+        
+        // Modified LookAt that keeps the wolf flat
+        LookAtPlayerFlat();
 
         if (!alreadyAttacked)
         {
@@ -131,6 +170,67 @@ public class WolfBoss : Enemy
             player.GetComponent<PlayerCharacter>()?.takeDamage((int)damage);
             alreadyAttacked = true;
             Invoke(nameof(ResetAttack), timeBetweenAttacks);
+        }
+    }
+
+    // Method to keep rotation flat but allow terrain adaptation
+    private void KeepRotationFlat()
+    {
+        if (isDead) return;
+        
+        // Get the normal of the ground below the wolf
+        RaycastHit hit;
+        Vector3 groundNormal = Vector3.up;
+        
+        // Cast a ray downward to detect ground
+        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out hit, 1f, groundMask))
+        {
+            groundNormal = hit.normal;
+        }
+        
+        // Calculate forward direction that follows terrain but doesn't look up/down at player
+        Vector3 forward = transform.forward;
+        forward.y = 0; // Zero out the y component to prevent looking up/down
+        forward.Normalize();
+        
+        // Calculate right vector
+        Vector3 right = Vector3.Cross(groundNormal, forward).normalized;
+        
+        // Recalculate forward to be perpendicular to both the ground normal and right vector
+        forward = Vector3.Cross(right, groundNormal).normalized;
+        
+        // Create rotation that aligns with terrain slope
+        Quaternion targetRotation = Quaternion.LookRotation(forward, groundNormal);
+        
+        // Set the rotation
+        if (agent.velocity.magnitude > 0.2f)
+        {
+            // When moving, gradually align with terrain
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
+        }
+    }
+    
+    // Method to look at player while staying terrain-aligned
+    private void LookAtPlayerFlat()
+    {
+        if (player == null) return;
+        
+        // Get direction to player
+        Vector3 direction = player.position - transform.position;
+        
+        // Flatten the direction vector (ignore Y component)
+        direction.y = 0;
+        
+        // Only rotate if we have a valid direction
+        if (direction != Vector3.zero)
+        {
+            // Look in that direction, but only rotate around the Y axis
+            Quaternion yRotation = Quaternion.LookRotation(direction);
+            
+            // Keep the current X and Z rotation (for terrain alignment) but take the Y rotation from looking at player
+            Vector3 eulerAngles = transform.eulerAngles;
+            eulerAngles.y = yRotation.eulerAngles.y;
+            transform.eulerAngles = eulerAngles;
         }
     }
 
