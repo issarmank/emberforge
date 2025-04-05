@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     private float verticalRotation = 0f;
     private bool isCursorLocked = true;
     private bool isLevelComplete = false;
+    private bool isInPortalZone = false;
 
 
     void Start()
@@ -21,12 +22,12 @@ public class PlayerController : MonoBehaviour
         // Check if conversation manager exists and is active
         bool isInConversation = ConversationManager.Instance != null && ConversationManager.Instance.IsConversationActive;
 
-        if (!isInConversation && !isLevelComplete)
+        if (!isInConversation && !isLevelComplete && !isInPortalZone)
         {
-            // Only rotate if not in conversation
+            // Only rotate if not in conversation or portal zone
             HandleRotation();
             
-            // Lock cursor if escaped from conversation
+            // Lock cursor if escaped from conversation or portal
             if (!isCursorLocked)
             {
                 LockCursor();
@@ -34,7 +35,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // Unlock cursor during conversation
+            // Unlock cursor during conversation or in portal zone
             if (isCursorLocked)
             {
                 UnlockCursor();
@@ -92,4 +93,15 @@ public class PlayerController : MonoBehaviour
         UnlockCursor(); // unlocks the cursor to allow UI interaction
     }
 
+    public void OnEnterPortal()
+    {
+        isInPortalZone = true;
+        UnlockCursor();
+    }
+    
+    public void OnExitPortal()
+    {
+        isInPortalZone = false;
+        LockCursor();
+    }
 } 
