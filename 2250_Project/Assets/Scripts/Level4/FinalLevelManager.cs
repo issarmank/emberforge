@@ -6,6 +6,7 @@ public class FinalLevelManager : MonoBehaviour
     public static FinalLevelManager Instance;
     public DragonBossObjectiveUIManager objectiveUI;
     public LevelTimer levelTimer;
+    public CrystalManager crystalManager;
 
     private bool bossDefeated = false;
     private bool shardCollected = false;
@@ -39,17 +40,19 @@ public class FinalLevelManager : MonoBehaviour
         shardCollected = true;
         objectiveUI.SetShardComplete();
         CheckCompletion();
+        
+        FinalShardManager.Instance.finalShardCollected = true;
     }
 
     private void CheckCompletion()
     {
         if (bossDefeated && shardCollected)
         {
-            LevelCompleted();
+            FinalLevelCompleted();
         }
     }
     
-    private void LevelCompleted()
+    private void FinalLevelCompleted()
     {
         if (levelTimer != null)
         {
@@ -57,5 +60,7 @@ public class FinalLevelManager : MonoBehaviour
             int stars = levelTimer.GetStarsEarned();
             FindObjectOfType<GameUIManager>()?.ShowWinText(stars);
         }
+        
+        FindObjectOfType<PlayerController>()?.OnLevelComplete();
     }
 }
