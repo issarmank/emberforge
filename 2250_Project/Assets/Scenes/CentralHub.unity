@@ -7500,7 +7500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5573401061449322978, guid: b6a60d56a7636b24ca427bc2aeae2375, type: 3}
       propertyPath: m_IsTrigger
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6633480933073856871, guid: b6a60d56a7636b24ca427bc2aeae2375, type: 3}
       propertyPath: m_Name
