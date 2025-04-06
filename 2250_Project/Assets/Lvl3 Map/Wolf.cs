@@ -2,293 +2,341 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 
-public class Wolf : Enemy
+public class Wolf : MonoBehaviour
 {
-    public GameObject healthBarPrefab;
-    private GameObject healthBar;
-    private Slider healthSlider;
-    private Animator animator;
+    [Header("General Settings")]
+    public float health = 150f;
+    public float damage = 15f;
+    public float timeBetweenAttacks = 2f;
+    protected bool alreadyAttacked;
+    protected bool isDead = false;
 
-    protected override void Start()
+    [Header("AI Detection")]
+    public float sightRange = 12f;
+    public float attackRange = 3f;
+    public LayerMask playerMask;
+
+    protected bool playerInSightRange, playerInAttackRange;
+    protected Transform player;
+    protected NavMeshAgent agent;
+
+    [Header("Patrolling")]
+    public float walkPointRange = 10f;
+    protected Vector3 walkPoint;
+    protected bool walkPointSet;
+    public LayerMask groundMask;
+    
+    [Header("Rewards")]
+    public int xpReward = 25;
+    
+    public AudioClip hitSound;
+    private AudioSource audioSource;
+    public AudioClip deathSound;
+    
+    public GameObject gemPrefab;
+
+    // Wolf specific
+    public Animator ani;
+
+    private void Start()
     {
-        base.Start();
-
-        // Boss stats
-        health = 100f;
-        damage = 10f;
-        sightRange = 12f;
-        attackRange = 3f;
-        walkPointRange = 10f;
-        timeBetweenAttacks = 2f;
-        agent.speed = 2.5f;
-        agent.angularSpeed = 120f;
-
-        animator = GetComponentInChildren<Animator>();
-
-        Debug.Log("Setting up health bar...");
-        if (healthBarPrefab != null)
+        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        agent = GetComponent<NavMeshAgent>();
+        audioSource = GetComponent<AudioSource>();
+        
+        // Register with level manager
+        if (LevelManager.Instance != null)
         {
-            Debug.Log("Health bar prefab found, instantiating...");
-            // Instantiate the health bar above the wolf
-            healthBar = Instantiate(healthBarPrefab, transform.position + Vector3.up * 2f, Quaternion.identity);
-            Debug.Log($"Health bar instantiated at position: {healthBar.transform.position}");
-            
-            // Set the parent to this wolf
-            healthBar.transform.SetParent(null); // Keep it in world space for now
-            
-            // Configure the Canvas component
-            Canvas canvas = healthBar.GetComponent<Canvas>();
-            if (canvas != null)
-            {
-                Debug.Log("Found Canvas component, configuring...");
-                canvas.renderMode = RenderMode.WorldSpace;
-                canvas.worldCamera = Camera.main;
-                
-                // Set the canvas size
-                RectTransform canvasRect = canvas.GetComponent<RectTransform>();
-                if (canvasRect != null)
-                {
-                    canvasRect.sizeDelta = new Vector2(100f, 30f);
-                    Debug.Log($"Set canvas size to: {canvasRect.sizeDelta}");
-                }
-            }
-            else
-            {
-                Debug.LogError("No Canvas component found on health bar prefab!");
-            }
-            
-            // Scale the health bar appropriately - trying a larger scale
-            healthBar.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
-            Debug.Log($"Set health bar scale to: {healthBar.transform.localScale}");
-            
-            // Get the slider component
-            healthSlider = healthBar.GetComponentInChildren<Slider>();
-            if (healthSlider != null)
-            {
-                Debug.Log("Found Slider component, configuring...");
-                healthSlider.maxValue = 100f;
-                healthSlider.value = health;
-                
-                // Make sure the fill area is visible
-                Image fillImage = healthSlider.fillRect?.GetComponent<Image>();
-                if (fillImage != null)
-                {
-                    fillImage.color = Color.red;
-                    Debug.Log("Set fill color to red");
-                }
-                
-                // Make sure the background is visible
-                Image backgroundImage = healthSlider.GetComponentInChildren<Image>();
-                if (backgroundImage != null)
-                {
-                    backgroundImage.color = new Color(0.2f, 0.2f, 0.2f, 1f); // Dark gray
-                    Debug.Log("Set background color to dark gray");
-                }
-            }
-            else
-            {
-                Debug.LogError("Health bar prefab does not have a Slider component!");
-            }
-        }
-        else
-        {
-            Debug.LogError("Health bar prefab is not assigned!");
+            LevelManager.Instance.RegisterEnemy();
         }
     }
 
-    protected override void Update()
+    private void Update()
     {
-        base.Update();
-
-        // Update walk/run animation based on agent velocity
-        if (animator != null)
+        if (player == null) 
         {
-            animator.SetFloat("Speed", agent.velocity.magnitude);
+            // Try to get player reference if it got lost
+            player = GameObject.FindGameObjectWithTag("Player")?.transform;
+            if (player == null) return;
         }
         
-        // Update health bar position and rotation to face camera
-        if (healthBar != null && Camera.main != null)
+        if (isDead) return;
+
+        // Avoid excessive Physics checks by using a timer
+        UpdateDetection();
+        
+        // Keep wolf rotation flat
+        KeepRotationFlat();
+
+        // Main AI state machine
+        if (!playerInSightRange && !playerInAttackRange) 
         {
-            // Position above the wolf
-            Vector3 targetPos = transform.position + Vector3.up * 2f;
-            healthBar.transform.position = targetPos;
-            
-            // Rotate to face the camera
-            healthBar.transform.LookAt(Camera.main.transform);
-            healthBar.transform.Rotate(0, 180, 0); // Make it face the camera directly
-            
-            if (Time.frameCount % 60 == 0) // Log every 60 frames to avoid spam
+            // If we were previously chasing, make sure IsChasing is turned off
+            if (ani != null && ani.GetBool("IsChasing"))
             {
-                Debug.Log($"Health bar position: {healthBar.transform.position}, rotation: {healthBar.transform.rotation}");
+                ani.SetBool("IsChasing", false);
             }
+            Patrol();
+        }
+        else if (playerInSightRange && !playerInAttackRange) 
+        {
+            if (ani != null)
+            {
+                ani.SetBool("IsChasing", true);
+            }
+            ChasePlayer();
+        }
+        else if (playerInSightRange && playerInAttackRange) 
+        {
+            if (ani != null)
+            {
+                ani.SetTrigger("Attack");
+            }
+            AttackPlayer();
         }
     }
 
-    public override void Patrol()
+    // Timer for physics checks to improve performance
+    private float detectionTimer = 0f;
+    private float detectionInterval = 0.2f; // Check every 0.2 seconds instead of every frame
+    
+    private void UpdateDetection()
+    {
+        detectionTimer -= Time.deltaTime;
+        if (detectionTimer <= 0f)
+        {
+            // Reset timer
+            detectionTimer = detectionInterval;
+            
+            // Do detection checks
+            playerInSightRange = Physics.CheckSphere(transform.position, sightRange, playerMask);
+            playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, playerMask);
+        }
+    }
+
+    public void Patrol()
     {
         // Stay in place, don't patrol
-        if (agent != null && !isDead)
+        if (agent != null)
         {
             agent.SetDestination(transform.position);
+        }
+    }
+
+    public void ChasePlayer()
+    {
+        // Force speed to maximum when chasing
+        if (agent != null && agent.isActiveAndEnabled)
+        {
+            // Reset any previous stops
+            agent.isStopped = false;
             
-            // Set speed to 0 for idle animation
-            if (animator != null)
+            // Set destination with proper distance check to avoid frequent path recalculations
+            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+            
+            // Only recalculate path if player has moved significantly
+            if (distanceToPlayer > agent.stoppingDistance + 1f || !agent.hasPath)
             {
-                animator.SetFloat("Speed", 0);
+                agent.SetDestination(player.position);
+            }
+            
+            // Add extra push to ensure momentum
+            if (agent.velocity.magnitude < 1.0f)
+            {
+                // Calculate direction to player
+                Vector3 dirToPlayer = (player.position - transform.position).normalized;
+                // Apply force in that direction
+                agent.velocity = dirToPlayer * 3.0f;
             }
         }
     }
-    
 
-    public override void AttackPlayer()
+    public void AttackPlayer()
     {
-        agent.SetDestination(transform.position); // stop moving
-        transform.LookAt(player);
+        if (isDead) return;
+
+        // Stop moving when attacking
+        if (agent != null)
+        {
+            agent.SetDestination(transform.position);
+            agent.isStopped = true;
+        }
+        
+        // Modified LookAt that keeps the wolf flat
+        LookAtPlayerFlat();
 
         if (!alreadyAttacked)
         {
-            if (animator != null)
+            // Apply damage to player
+            if (player != null && player.TryGetComponent(out PlayerCharacter pc))
             {
-                animator.SetTrigger("Attack");
+                pc.takeDamage((int)damage);
+                Debug.Log($"Applied {damage} damage to player");
             }
-
-            player.GetComponent<PlayerCharacter>()?.takeDamage((int)damage);
-
+            
             alreadyAttacked = true;
             Invoke(nameof(ResetAttack), timeBetweenAttacks);
         }
     }
 
-    public override void TakeDamage(int amount)
+    private void ResetAttack()
     {
-        Debug.Log("Wolf TakeDamage called. Current health: " + health + ", Damage amount: " + amount);
-        if (isDead)
-        {
-            Debug.Log("Wolf is already dead!");
-            return;
-        }
+        alreadyAttacked = false;
+    }
+
+    public void TakeDamage(int amount)
+    {
+        if (isDead) return;
 
         health -= amount;
-        Debug.Log("Wolf health after damage: " + health + ", isDead: " + isDead);
+        Debug.Log($"Wolf took {amount} damage. Health: {health}");
 
-        AudioSource audio = GetComponent<AudioSource>();
-        if (audio != null && hitSound != null)
+        if (audioSource != null && hitSound != null)
         {
-            audio.PlayOneShot(hitSound);
+            audioSource.PlayOneShot(hitSound);
         }
 
         if (health <= 0 && !isDead)
         {
-            Debug.Log("Wolf health is <= 0, calling Die()");
+            ani.SetBool("IsDead", true);
             Die();
         }
-        
-        UpdateHealthBar();
     }
 
-    public override void Die()
+    public void Die()
     {
-        if (isDead)
-        {
-            Debug.Log("Wolf is already dead!");
-            return;
-        }
+        if (isDead) return;
 
-        Debug.Log("Wolf Die() method called");
         isDead = true;
         
-        if (animator != null)
-        {
-            Debug.Log("Triggering death animation");
-            animator.SetTrigger("Death");
-        }
-        else
-        {
-            Debug.Log("No animator found!");
-        }
-        
-        // Disable the NavMeshAgent so it stops following
+        // Stop all movement
         if (agent != null)
         {
-            Debug.Log("Disabling NavMeshAgent");
             agent.isStopped = true;
             agent.enabled = false;
         }
-        else
-        {
-            Debug.Log("No NavMeshAgent found!");
-        }
         
-        // Disable this script's Update function
-        enabled = false;
-        Debug.Log("Script disabled");
+        // Disable script after delay
+        Invoke(nameof(DisableScript), 0.5f);
         
         // Give XP to player
-        if (player != null)
+        if (player != null && player.TryGetComponent(out PlayerCharacter pc))
         {
-            Debug.Log("Found player, attempting to give XP");
-            if (player.TryGetComponent(out PlayerCharacter pc))
+            XPManager xpManager = FindObjectOfType<XPManager>();
+            if (xpManager != null)
             {
-                Debug.Log("Found PlayerCharacter component");
-                XPManager xpManager = FindObjectOfType<XPManager>();
-                if (xpManager != null)
-                {
-                    Debug.Log("Found XPManager, adding " + xpReward + " XP");
-                    xpManager.AddXP(xpReward);
-                }
-                else
-                {
-                    Debug.Log("No XPManager found!");
-                }
+                xpManager.AddXP(xpReward);
             }
-            else
-            {
-                Debug.Log("No PlayerCharacter component found!");
-            }
-        }
-        else
-        {
-            Debug.Log("No player reference found!");
         }
         
+        // Notify level manager
         try
         {
-            Debug.Log("Calling BossDefeated");
-            LevelManager.Instance.BossDefeated();
-            Debug.Log("Calling EnemyDefeated");
-            LevelManager.Instance.EnemyDefeated();
+            if (LevelManager.Instance != null)
+            {
+                LevelManager.Instance.EnemyDefeated();
+            }
         }
         catch (System.Exception e)
         {
-            Debug.LogError("Error with LevelManager: " + e.Message);
+            Debug.LogError($"Error with LevelManager: {e.Message}");
         }
         
-        AudioSource audioSource = GetComponent<AudioSource>();
+        // Play death sound
         if (audioSource != null && deathSound != null)
         {
-            Debug.Log("Playing death sound");
             audioSource.PlayOneShot(deathSound);
         }
-        else
-        {
-            Debug.Log("No AudioSource or deathSound found");
-        }
 
+        // Spawn gem reward
         if (gemPrefab != null)
         {
-            Debug.Log("Spawning gem");
             Instantiate(gemPrefab, transform.position + Vector3.up * 1.5f, Quaternion.identity);
         }
         
-        Destroy(gameObject, 1.0f);
+        // Destroy after delay
+        Destroy(gameObject, 3.0f);
     }
 
-    private void UpdateHealthBar()
+    // Helper method to disable the script but leave the gameObject
+    private void DisableScript()
     {
-        if (healthSlider != null)
+        enabled = false;
+    }
+    
+    // Terrain adaption methods
+    private void KeepRotationFlat()
+    {
+        // Get the normal of the ground below the wolf
+        RaycastHit hit;
+        Vector3 groundNormal = Vector3.up;
+        
+        // Cast a ray downward to detect ground
+        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out hit, 1f, groundMask))
         {
-            // Only update the current value, not the max value
-            healthSlider.value = health;
+            groundNormal = hit.normal;
+        }
+        
+        // Calculate forward direction that follows terrain but doesn't look up/down at player
+        Vector3 forward = transform.forward;
+        forward.y = 0; // Zero out the y component to prevent looking up/down
+        forward.Normalize();
+        
+        // Calculate right vector
+        Vector3 right = Vector3.Cross(groundNormal, forward).normalized;
+        
+        // Recalculate forward to be perpendicular to both the ground normal and right vector
+        forward = Vector3.Cross(right, groundNormal).normalized;
+        
+        // Create rotation that aligns with terrain slope
+        Quaternion targetRotation = Quaternion.LookRotation(forward, groundNormal);
+        
+        // Set the rotation
+        if (agent.velocity.magnitude > 0.2f)
+        {
+            // When moving, gradually align with terrain
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
+        }
+    }
+    
+    private void LookAtPlayerFlat()
+    {
+        if (player == null) return;
+        
+        // Get direction to player
+        Vector3 direction = player.position - transform.position;
+        
+        // Flatten the direction vector (ignore Y component)
+        direction.y = 0;
+        
+        // Only rotate if we have a valid direction
+        if (direction != Vector3.zero)
+        {
+            // Look in that direction, but only rotate around the Y axis
+            Quaternion yRotation = Quaternion.LookRotation(direction);
+            
+            // Keep the current X and Z rotation (for terrain alignment) but take the Y rotation from looking at player
+            Vector3 eulerAngles = transform.eulerAngles;
+            eulerAngles.y = yRotation.eulerAngles.y;
+            transform.eulerAngles = eulerAngles;
+        }
+    }
+    
+    // Debug visualization
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, sightRange);
+    }
+
+    // Fix potential issues with NavMeshAgent when it gets disabled/enabled
+    private void OnEnable()
+    {
+        if (agent != null && !agent.isActiveAndEnabled && !isDead)
+        {
+            agent.enabled = true;
         }
     }
 }

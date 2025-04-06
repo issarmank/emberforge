@@ -20,10 +20,40 @@ public class Sword : MonoBehaviour, IWeapon
         {
             if (hit.CompareTag("Enemy"))
             {
+                // Check for standard Enemy component
                 Enemy enemy = hit.GetComponentInParent<Enemy>();
                 if (enemy != null)
                 {
                     enemy.TakeDamage(damage);
+                    Debug.Log("Hit regular enemy with sword");
+                    continue; // Skip further checks if we found Enemy
+                }
+                
+                // Check for WolfBoss
+                WolfBoss wolfBoss = hit.GetComponentInParent<WolfBoss>();
+                if (wolfBoss != null)
+                {
+                    wolfBoss.TakeDamage(damage);
+                    Debug.Log("Hit WolfBoss with sword for " + damage + " damage");
+                    continue;
+                }
+                
+                // Check for WolfMiniBoss
+                WolfMiniBoss wolfMiniBoss = hit.GetComponentInParent<WolfMiniBoss>();
+                if (wolfMiniBoss != null)
+                {
+                    wolfMiniBoss.TakeDamage(damage);
+                    Debug.Log("Hit WolfMiniBoss with sword for " + damage + " damage");
+                    continue;
+                }
+                
+                // Check for regular Wolf
+                Wolf wolf = hit.GetComponentInParent<Wolf>();
+                if (wolf != null)
+                {
+                    wolf.TakeDamage(damage);
+                    Debug.Log("Hit Wolf with sword for " + damage + " damage");
+                    continue;
                 }
             }
         }
@@ -40,7 +70,7 @@ public class Sword : MonoBehaviour, IWeapon
     
     public void SpecialAttack() { }
     
-    // This method upgrades the sword’s damage based on the level passed
+    // This method upgrades the sword's damage based on the level passed
     public void Upgrade(int level)
     {
         damage += level * 2;
