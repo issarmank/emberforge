@@ -24531,7 +24531,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 0}
+  m_NavMeshData: {fileID: 23800000, guid: a765d5b7766e3d746af6375696d8383e, type: 2}
   m_BuildHeightMesh: 0
 --- !u!154 &1350953382
 TerrainCollider:
@@ -30279,15 +30279,15 @@ PrefabInstance:
       objectReference: {fileID: 1868740403}
     - target: {fileID: 359020155808045584, guid: 235bb414c02067b4abbbcf3eab23bbfa, type: 3}
       propertyPath: oneStarTime
-      value: 260
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 359020155808045584, guid: 235bb414c02067b4abbbcf3eab23bbfa, type: 3}
       propertyPath: twoStarTime
-      value: 220
+      value: 240
       objectReference: {fileID: 0}
     - target: {fileID: 359020155808045584, guid: 235bb414c02067b4abbbcf3eab23bbfa, type: 3}
       propertyPath: threeStarTime
-      value: 180
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 2113444720669338458, guid: 235bb414c02067b4abbbcf3eab23bbfa, type: 3}
       propertyPath: m_LocalPosition.x
@@ -37627,7 +37627,7 @@ PrefabInstance:
     - target: {fileID: 2466821428673522421, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
       propertyPath: armorAura
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2479202704157138023}
     - target: {fileID: 2466821428673522421, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
       propertyPath: uiManager
       value: 
@@ -37684,6 +37684,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7200081535647543276, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.214
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200081535647543276, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.888
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200081535647543276, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.361
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37692,6 +37704,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2035557069}
   m_SourcePrefab: {fileID: 100100000, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+--- !u!1 &2479202704157138023 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8981674486323180084, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+  m_PrefabInstance: {fileID: 2479202704157138022}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
