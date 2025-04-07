@@ -259,7 +259,7 @@ PrefabInstance:
     - target: {fileID: 2466821428673522421, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
       propertyPath: armorAura
       value: 
-      objectReference: {fileID: 1875571681}
+      objectReference: {fileID: 8002417}
     - target: {fileID: 2466821428673522421, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
       propertyPath: uiManager
       value: 
@@ -320,11 +320,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7200081535647543276, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200081535647543276, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.718
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200081535647543276, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.25
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+--- !u!1 &8002417 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8981674486323180084, guid: c6f1b2deb3445904e888937dd5758b4d, type: 3}
+  m_PrefabInstance: {fileID: 8002416}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &35733414
 GameObject:
   m_ObjectHideFlags: 0
@@ -9810,11 +9827,6 @@ MonoBehaviour:
   Event:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &1875571681 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2394452261245275830, guid: b18afe41fe703b44fa58fa5c14d124ab, type: 3}
-  m_PrefabInstance: {fileID: 3574189994248903851}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1879521889
 GameObject:
   m_ObjectHideFlags: 0
